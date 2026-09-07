@@ -32,4 +32,4 @@ class Rule:
 r1 = Rule('R1256', ['A', 'B'], 'C')
 r2 = Rule('R2', ['B', 'D', 'E'], 'F')
 print(r1.index)
-print(r1.is_applicable(['A', 'B']))
+print(r1.is_applicable(['a', 'B']))

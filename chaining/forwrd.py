@@ -12,7 +12,7 @@ def manage_conflict(applicable_rules):
     chosen = min(candidates, key=lambda r: r.index)
 
     
-    print(f"{chosen.name}")
+    print(f"chosen rule : {chosen.name}")
     
 
     return chosen
@@ -39,9 +39,12 @@ def forward_chaining(rules, facts, goal):
         
         if not applicable_rules:
             break
-
         
-        rule = manage_conflict(applicable_rules)
+        #print(f"Number of applicable rules: {len(applicable_rules)}")
+        if len(applicable_rules) ==  1:
+            rule = applicable_rules[0]
+        else :
+           rule = manage_conflict(applicable_rules)
 
         
         if rule.conclusion not in facts:
@@ -67,4 +70,38 @@ def forward_chaining(rules, facts, goal):
     if not found:
         print(f"\nGOAL {goal} is not found")
 
+    return facts
+
+
+def forward_chaining_without_goal(rules, facts):
+    applied = True
+    step = 0
+
+    while applied:
+        applied = False
+
+        applicable_rules = [r for r in rules if r.is_applicable(facts)]
+
+        if not applicable_rules:
+            break
+
+        #print(f"\nNumber of applicable rules: {len(applicable_rules)}")
+
+        if len(applicable_rules) == 1:
+            rule = applicable_rules[0]
+        else:
+            rule = manage_conflict(applicable_rules)
+
+        print(f"\nStep {step}")
+        print(f"Apply {rule.name} -> add {rule.conclusion}")
+
+        if rule.conclusion not in facts:
+            facts.append(rule.conclusion)
+            print(f"facts: {facts}")
+
+            rules.remove(rule)
+            applied = True
+            step += 1
+
+    print("\nFINAL FACTS:", facts)
     return facts
