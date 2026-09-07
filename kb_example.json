@@ -1,0 +1,9 @@
+{
+  "rules": [
+    {"name": "R1", "premises": ["A"],      "conclusion": "C"},
+    {"name": "R2", "premises": ["D"],      "conclusion": "L"},
+    {"name": "R3", "premises": ["C"],      "conclusion": "D"},
+    {"name": "R4", "premises": ["A", "B"], "conclusion": "G"},
+    {"name": "R5", "premises": ["B", "D", "E"], "conclusion": "F"}
+  ]
+}

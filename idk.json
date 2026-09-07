@@ -1,0 +1,14 @@
+{
+  "rules": [
+    { "name": "R1",  "premises": ["B", "D", "E"], "conclusion": "F" },
+    { "name": "R2",  "premises": ["D", "G"],       "conclusion": "H" },
+    { "name": "R3",  "premises": ["C", "F"],       "conclusion": "A" },
+    { "name": "R4",  "premises": ["B"],  "conclusion": "X" },
+    { "name": "R5",  "premises": ["G", "A"],       "conclusion": "E" },
+    { "name": "R6",  "premises": ["A" , "X"],            "conclusion": "H" },
+    { "name": "R7",  "premises": ["D"],            "conclusion": "E" },
+    { "name": "R8",  "premises": ["C"],            "conclusion": "D" },
+    { "name": "R9",  "premises": ["X", "C"],       "conclusion": "A" },
+    { "name": "R10", "premises": ["X", "B"],       "conclusion": "D" }
+  ]
+}

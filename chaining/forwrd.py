@@ -41,7 +41,7 @@ def forward_chaining(rules, facts, goal):
             break
         
         #print(f"Number of applicable rules: {len(applicable_rules)}")
-        if len(applicable_rules) <=  1:
+        if len(applicable_rules) ==  1:
             rule = applicable_rules[0]
         else :
            rule = manage_conflict(applicable_rules)
